@@ -1,6 +1,6 @@
 {
-  "name": "chatglm-bridge",
-  "version": "0.2.1",
+  "name": "magpie-chatglm-plus",
+  "version": "0.2.2",
   "description": "智谱清言 chatglm.cn 反代插件 / unofficial chatglm.cn reverse proxy plugin for Magpie & OpenCode",
   "type": "module",
   "main": "./opencode.mjs",
@@ -21,7 +21,7 @@
     "magpie-plugin",
     "opencode",
     "opencode-plugin",
-    "chatglm-bridge",
+    "magpie-chatglm-plus",
     "chatglm",
     "zhipu",
     "qingyan",
@@ -47,11 +47,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Johorion/chatglm-bridge.git"
+    "url": "git+https://github.com/Johorion/magpie-chatglm-plus.git"
   },
-  "homepage": "https://github.com/Johorion/chatglm-bridge#readme",
+  "homepage": "https://github.com/Johorion/magpie-chatglm-plus#readme",
   "bugs": {
-    "url": "https://github.com/Johorion/chatglm-bridge/issues"
+    "url": "https://github.com/Johorion/magpie-chatglm-plus/issues"
   },
   "magpie": {
     "name": "ChatGLM Bridge 智谱清言",

@@ -1,4 +1,4 @@
-# ChatGLM Bridge
+# magpie-chatglm-plus
 
 <p align="center">
   <img src="page/icon.png" width="96" height="96" alt="ChatGLM Bridge">
@@ -29,7 +29,7 @@
 ## 安装
 
 ```bash
-magpie plugin add github:Johorion/chatglm-bridge
+magpie plugin add github:Johorion/magpie-chatglm-plus
 magpie plugin login chatglm-bridge
 ```
 
@@ -63,7 +63,7 @@ Features: streaming answers with visible reasoning, OpenAI-style tool calls in s
 Install:
 
 ```bash
-magpie plugin add github:Johorion/chatglm-bridge
+magpie plugin add github:Johorion/magpie-chatglm-plus
 magpie plugin login chatglm-bridge
 ```
 
