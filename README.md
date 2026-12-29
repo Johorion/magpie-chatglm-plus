@@ -1,62 +1,76 @@
+# ChatGLM Bridge
+
 <p align="center">
   <img src="page/icon.png" width="96" height="96" alt="ChatGLM Bridge">
 </p>
-<h1 align="center">ChatGLM Bridge</h1>
 
-**[智谱清言 chatglm.cn](https://chatglm.cn/) 反代插件**：把你的清言网页版账号接进 **Magpie**，在 OpenCode、Claude Code 等客户端里用 GLM-5.4、GLM-5.3 和 GLM-5.3-Flash。用的是网页版积分，不需要 API Key。
+把 [智谱清言 chatglm.cn](https://chatglm.cn/) 网页账号接到 Magpie / OpenCode 的 OpenAI 兼容供应商插件。不需要 API Key，用的是网页账号自己的积分；接上 Magpie 网关后，各类编码代理都能直接选 GLM 模型。
 
-> 2026-12-29 用真实账号实测：登录、积分卡片、三个模型的对话都正常；流式和工具调用只测了 GLM-5.3-Flash，也正常。
+## 支持的模型
 
-## 怎么用（3 步）
-
-1. **安装**：`magpie plugin add chatglm-bridge`
-2. **登录**：`magpie plugin login chatglm-bridge`，二选一：
-   - **浏览器登录（推荐）**：弹出一个专用窗口，登录清言后自动完成。需要本机有 Chrome、Edge、Chromium 或 Brave。
-   - **粘贴 Cookie / refresh_token**：在浏览器登录 chatglm.cn，按 F12 → Application → Cookies，复制 `chatglm_refresh_token` 的值。
-3. **选模型**：选 `chatglm-bridge/…`。
-
-## 模型
-
-| 模型 | 说明 |
+| 模型 ID | 说明 |
 |---|---|
-| `glm-5.4` | 最新模型 |
-| `glm-5.3` | 上一代模型 |
-| `glm-5.3-flash` | 速度快，积分消耗较低 |
+| `glm-5.4` | 网页版最新模型 |
+| `glm-5.3` | 上一代主力模型 |
+| `glm-5.3-flash` | 轻量快速，耗积分更少 |
 
-三个都支持快速 / 深度 / 极致三档思考，与清言网页的模型菜单一致。
+三种模型都能切换推理强度：低 / 高 / 最高，对应清言网页里的快速、深度、极致思考。
 
-## 有什么
+## 功能
 
-- 流式输出、思考过程、工具调用（流式 / 非流式，支持多轮工具链）
-- 图片上传：支持 OpenAI `image_url` 与 Anthropic base64 图片（最多 6 张，单张 ≤ 20MB），自动上传到清言并随消息发送
-- 自动续期登录
-- 用量页显示积分余额和会员等级
-- 每日签到：在 Magpie「用量」页的账号卡片里打开，默认关闭
-- 对话结束后自动删除在清言网页上产生的临时会话，可在选项里关闭
+- 流式输出与思考过程（`reasoning_content`）
+- 工具调用：流式、非流式都返回标准 OpenAI `tool_calls`，支持工具结果回填后的多轮工具链
+- 图片上传：当前轮的 `image_url` / base64 图片会自动传到清言，最多 6 张，单张上限 20 MB
+- 自动续期 access token
+- 额度卡片显示积分与会员等级
+- 每日签到（Magpie 账号卡片里可开关，默认关）
+- 每次对话结束可自动删除清言侧的临时会话，选项里能关
 
-## 限制
+## 安装
 
-- 暂不支持图片以外的文件（PDF、文本等）；图片最多 6 张、单张 ≤ 20MB。
-- 不支持访客账号，必须登录。
-- 清言有访问频率限制，提示“请求过于频繁”时请稍等再试。
-- 粘贴方式会更换登录令牌，你原来的浏览器可能需要重新登录；浏览器登录没有这个问题。
+```bash
+magpie plugin add github:Johorion/chatglm-bridge
+magpie plugin login chatglm-bridge
+```
 
-## 提醒
+登录有两种做法：
 
-登录信息由 Magpie 保存在本机，只会发给 `chatglm.cn`。这是非官方插件，与智谱无关，使用的是网页版的非公开接口，可能违反其服务条款并导致账号受限，请自行判断。
+1. **浏览器窗口**：本机装有 Chrome、Edge、Chromium 或 Brave 时自动拉起独立窗口，登录完自动返回。
+2. **粘贴 `chatglm_refresh_token`**：在 chatglm.cn 登录后按 F12，从 Application → Cookies 里复制这个字段的值。
 
----
+登录完在客户端里选 `chatglm-bridge/glm-5.4` 或其他模型即可。
+
+## 限制与注意
+
+- 附件只支持图片，PDF、文本等文件暂未接入。
+- 访客账号不支持，必须是已登录的正式账号。
+- 清言网页接口有频率限制，提示太频繁就等一会儿再试。
+- 这是非官方插件，走的是清言网页的非公开接口，随时可能失效，也可能给账号带来风险。
+- 令牌保存在本机 Magpie 的配置里，请求只会发到 `chatglm.cn`。
+
+## 校验
+
+```bash
+node --test test/*.test.mjs
+```
 
 ## English
 
-An **unofficial reverse proxy plugin for [chatglm.cn](https://chatglm.cn/)** (Zhipu Qingyan). Use GLM-5.4, GLM-5.3 and GLM-5.3-Flash in **Magpie** with your web account and its credits. No API key needed. Sign-in and chat with all three models were tested with a real account on 2026-12-29; streaming and tool calls were tested on GLM-5.3-Flash only.
+ChatGLM Bridge exposes a chatglm.cn web account to Magpie / OpenCode as an OpenAI-compatible provider. It runs on the web account's credits instead of an API key, giving coding agents access to GLM-5.4, GLM-5.3 and GLM-5.3-Flash through Magpie.
 
-1. **Install**: `magpie plugin add chatglm-bridge`
-2. **Sign in**: `magpie plugin login chatglm-bridge`, in the browser window it opens (recommended) or by pasting `chatglm_refresh_token`.
-3. **Pick a model**: any `chatglm-bridge/…` model.
+Features: streaming answers with visible reasoning, OpenAI-style tool calls in streaming and non-streaming modes with multi-round tool chains, image uploads (up to 6 per turn, 20 MB each), token renewal, a credits card, optional daily check-in and optional removal of temporary web conversations.
 
-Streaming, reasoning, tool calls (streaming / non-streaming, multi-round tool chains), image uploads (up to 6 images, 20 MB each), automatic renewal, a credits card and optional daily check-in are included. Files other than images and guest accounts are not supported. It relies on a private web API and may break or put your account at risk.
+Install:
+
+```bash
+magpie plugin add github:Johorion/chatglm-bridge
+magpie plugin login chatglm-bridge
+```
+
+Sign in through the browser window, or paste a `chatglm_refresh_token` copied from chatglm.cn's cookies. Then choose a `chatglm-bridge/...` model.
+
+Only images are accepted as attachments; guest accounts are not supported. The plugin uses a private web endpoint that may rate-limit, change without notice, or put the account at risk. Credentials stay in the local Magpie config and requests go only to chatglm.cn.
 
 ## License
 
-[MIT](LICENSE)。
+MIT
